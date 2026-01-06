@@ -145,7 +145,48 @@ Thread.sleep(1000);
 driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeWindow[1]/XCUIElementTypeOther[3]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther")).click();
 System.out.println("✅ WiFi enabled");
 Thread.sleep(1000);
-            Thread.sleep(2000);
+
+driver.findElement(AppiumBy.accessibilityId("Locations")).click();
+System.out.println("✅ Locations clicked");
+Thread.sleep(2000);
+
+// ============================================================
+// DEBUG: Find elements on Locations screen
+// ============================================================
+// ============================================================
+// LOCATIONS: Go to Locations
+// ============================================================
+driver.findElement(AppiumBy.accessibilityId("Locations")).click();
+System.out.println("✅ Locations clicked");
+Thread.sleep(2000);
+
+// ============================================================
+// LOCATIONS: Go to Locations
+// ============================================================
+driver.findElement(AppiumBy.accessibilityId("Locations")).click();
+System.out.println("✅ Locations clicked");
+Thread.sleep(2000);
+
+// ============================================================
+// CREATE NEW BUILDING
+// ============================================================
+// Click + (Add) button
+driver.findElement(AppiumBy.accessibilityId("plus")).click();
+System.out.println("✅ Add button clicked");
+Thread.sleep(1000);
+
+// Enter building name "1"
+driver.findElement(AppiumBy.iOSNsPredicateString("type == 'XCUIElementTypeTextField' AND value == 'Building Name'")).click();
+Thread.sleep(500);
+driver.findElement(AppiumBy.iOSNsPredicateString("type == 'XCUIElementTypeTextField' AND value == 'Building Name'")).sendKeys("1");
+System.out.println("✅ Entered building name: 1");
+Thread.sleep(500);
+
+// Click Save
+driver.findElement(AppiumBy.accessibilityId("Save")).click();
+System.out.println("✅ Save button clicked - Building created");
+Thread.sleep(2000);
+
 
         } catch (Exception e) {
             System.err.println("❌ Error occurred: " + e.getMessage());
